@@ -1,152 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 
-<BorderPane prefHeight="580.0" prefWidth="900.0"
+<BorderPane prefHeight="600.0" prefWidth="900.0"
             xmlns:fx="http://javafx.com/fxml/1"
             xmlns="http://javafx.com/javafx/17.0.12"
-            fx:controller="com.example.simpletodo.controller.MainController"
-            style="-fx-background-color: #F7F5F2;">
+            fx:controller="com.example.simpletodo.controller.MainController">
 
     <left>
-        <VBox spacing="0" prefWidth="220.0" minHeight="580.0"
-              style="-fx-background-color: #1A1A2E;">
-            <padding><Insets top="36" left="24" right="24" bottom="36"/></padding>
+        <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #f0f0f0;">
+            <padding><Insets top="15" left="15" right="15" bottom="15"/></padding>
 
-            <HBox alignment="CENTER_LEFT" spacing="10">
-                <VBox.margin><Insets bottom="48"/></VBox.margin>
-                <Rectangle width="10" height="10" arcWidth="10" arcHeight="10"
-                           fill="#E94560"/>
-                <Label text="SimpleToDo"
-                       style="-fx-font-family: 'Georgia'; -fx-font-size: 14px;
-                              -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
-            </HBox>
+            <Label fx:id="usernameLabel"
+                   text="Welcome"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
 
-            <HBox alignment="CENTER_LEFT" spacing="12">
-                <VBox.margin><Insets bottom="36"/></VBox.margin>
-
-                <StackPane prefWidth="44.0" prefHeight="44.0" alignment="CENTER">
-                    <Circle radius="22" fill="#E94560" StackPane.alignment="CENTER"/>
-                    <Label fx:id="avatarLabel"
-                           text="U"
-                           style="-fx-font-family: 'Georgia'; -fx-font-size: 18px;
-                      -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"
-                           StackPane.alignment="CENTER"/>
-                </StackPane>
-
-                <VBox spacing="3" alignment="CENTER_LEFT">
-                    <Label fx:id="usernameLabel"
-                           text="User Name"
-                           style="-fx-font-family: 'Georgia'; -fx-font-size: 14px;
-                      -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
-                    <Label text="Task Manager"
-                           style="-fx-font-family: 'Verdana'; -fx-font-size: 10px;
-                      -fx-text-fill: #8A8AAA;"/>
-                </VBox>
-
-            </HBox>
-
-            <Rectangle height="1" fill="#2A2A4A">
-                <VBox.margin><Insets bottom="36"/></VBox.margin>
-            </Rectangle>
-
-            <Label text="MENU"
-                   style="-fx-font-family: 'Verdana'; -fx-font-size: 9px;
-                          -fx-font-weight: bold; -fx-text-fill: #8A8AAA;">
-                <VBox.margin><Insets bottom="14"/></VBox.margin>
-            </Label>
-
-            <HBox alignment="CENTER_LEFT" spacing="12"
-                  style="-fx-background-color: #2A2A4A;
-                         -fx-background-radius: 8;
-                         -fx-padding: 10 14 10 14;">
-                <VBox.margin><Insets bottom="8"/></VBox.margin>
-                <Rectangle width="6" height="6" arcWidth="6" arcHeight="6"
-                           fill="#E94560"/>
-                <Label text="My Tasks"
-                       style="-fx-font-family: 'Verdana'; -fx-font-size: 12px;
-                              -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
-            </HBox>
-
-            <Region VBox.vgrow="ALWAYS"/>
-
-            <HBox alignment="CENTER_LEFT" spacing="12"
-                  style="-fx-cursor: hand;">
-                <Rectangle width="6" height="6" arcWidth="6" arcHeight="6"
-                           fill="#E94560"/>
-                <Button onAction="#onLogoutClick"
-                        text="Logout"
-                        style="-fx-font-family: 'Verdana'; -fx-font-size: 12px;
-                               -fx-text-fill: #E94560; -fx-font-weight: bold;
-                               -fx-background-color: transparent;
-                               -fx-border-color: transparent;
-                               -fx-cursor: hand; -fx-padding: 0;"/>
-            </HBox>
-
+            <Button text="Logout" onAction="#onLogoutClick"/>
         </VBox>
     </left>
 
     <center>
-        <VBox spacing="0"
-              style="-fx-background-color: #F7F5F2;">
-            <padding><Insets top="40" left="40" right="40" bottom="40"/></padding>
+        <VBox spacing="10" style="-fx-padding: 20;">
 
             <Label text="My Tasks"
-                   style="-fx-font-family: 'Georgia'; -fx-font-size: 26px;
-                          -fx-font-weight: bold; -fx-text-fill: #1A1A2E;">
-                <VBox.margin><Insets bottom="6"/></VBox.margin>
-            </Label>
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
 
-            <Label text="Manage and track your tasks for today"
-                   style="-fx-font-family: 'Verdana'; -fx-font-size: 11px;
-                          -fx-text-fill: #8A8A9A;">
-                <VBox.margin><Insets bottom="32"/></VBox.margin>
-            </Label>
-
-            <HBox spacing="12" alignment="CENTER_LEFT">
-                <VBox.margin><Insets bottom="24"/></VBox.margin>
-
+            <HBox spacing="10">
                 <TextField fx:id="taskInput"
-                           promptText="What do you need to do?"
-                           HBox.hgrow="ALWAYS"
-                           style="-fx-font-family: 'Verdana'; -fx-font-size: 13px;
-                                  -fx-background-color: #FFFFFF;
-                                  -fx-border-color: #E0DDD8;
-                                  -fx-border-radius: 8; -fx-background-radius: 8;
-                                  -fx-border-width: 1.5;
-                                  -fx-padding: 12 16 12 16;
-                                  -fx-text-fill: #1A1A2E;
-                                  -fx-prompt-text-fill: #BBBBCC;"/>
-
-                <Button onAction="#onAddTaskClick"
-                        text="+ Add Task"
-                        style="-fx-font-family: 'Verdana'; -fx-font-size: 12px;
-                               -fx-font-weight: bold;
-                               -fx-background-color: #1A1A2E;
-                               -fx-text-fill: #FFFFFF;
-                               -fx-background-radius: 8;
-                               -fx-padding: 12 20 12 20;
-                               -fx-cursor: hand;"/>
+                           promptText="Enter a new task"
+                           HBox.hgrow="ALWAYS"/>
+                <Button text="Add Task" onAction="#onAddTaskClick"/>
             </HBox>
 
-            <Rectangle height="1" fill="#E0DDD8">
-                <VBox.margin><Insets bottom="24"/></VBox.margin>
-            </Rectangle>
+            <ListView fx:id="taskListView" VBox.vgrow="ALWAYS"/>
 
-            <Label text="ALL TASKS"
-                   style="-fx-font-family: 'Verdana'; -fx-font-size: 9px;
-                          -fx-font-weight: bold; -fx-text-fill: #8A8A9A;">
-                <VBox.margin><Insets bottom="14"/></VBox.margin>
-            </Label>
+            <Label text="Select a task from the list and click Delete to remove it"
+                   style="-fx-text-fill: grey; -fx-font-size: 11px;"/>
 
-            <ListView fx:id="taskListView"
-                      VBox.vgrow="ALWAYS"
-                      style="-fx-background-color: transparent;
-                             -fx-border-color: transparent;
-                             -fx-padding: 0;"/>
+            <Button text="Delete Selected Task" onAction="#onDeleteTaskClick"/>
 
         </VBox>
     </center>

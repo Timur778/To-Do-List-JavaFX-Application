@@ -6,11 +6,11 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import javafx.scene.Parent;
 
 import java.io.IOException;
 
@@ -31,91 +31,69 @@ public class SignUpController {
     @FXML
     private Label messageLabel;
 
-    private final SqliteUserDAO userDAO = new SqliteUserDAO();
-
     @FXML
     protected void onCreateAccountClick(ActionEvent event) {
-        String username         = usernameField.getText().trim();
-        String email            = emailField.getText().trim();
-        String password         = passwordField.getText().trim();
-        String confirmPassword  = confirmPasswordField.getText().trim();
+        String username = usernameField.getText();
+        String email = emailField.getText();
+        String password = passwordField.getText();
+        String confirmPassword = confirmPasswordField.getText();
 
-        if (username.isEmpty() || email.isEmpty()
-                || password.isEmpty() || confirmPassword.isEmpty()) {
-            showMessage("Please fill in all fields.", true);
-            return;
-        }
-
-        if (username.length() < 2) {
-            showMessage("Username must be at least 2 characters.", true);
-            return;
-        }
-
-        if (!email.contains("@") || !email.contains(".")) {
-            showMessage("Please enter a valid email address.", true);
-            return;
-        }
-
-        if (password.length() < 6) {
-            showMessage("Password must be at least 6 characters.", true);
+        if (username.trim().isEmpty() || email.trim().isEmpty()
+                || password.trim().isEmpty() || confirmPassword.trim().isEmpty()) {
+            messageLabel.setText("Please fill in all fields.");
             return;
         }
 
         if (!password.equals(confirmPassword)) {
-            showMessage("Passwords do not match.", true);
-            confirmPasswordField.clear();
+            messageLabel.setText("Passwords do not match.");
             return;
         }
 
-        if (userDAO.findUserByEmail(email) != null) {
-            showMessage("An account with this email already exists.", true);
+        SqliteUserDAO userDAO = new SqliteUserDAO();
+
+        User existingUser = userDAO.findUserByEmail(email);
+        if (existingUser != null) {
+            messageLabel.setText("An account with this email already exists.");
             return;
         }
 
         User user = new User(username, email, password);
         userDAO.createUser(user);
 
-        navigateTo(event, "/com/example/simpletodo/main-view.fxml", "Simple To-Do App", loader -> {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/example/simpletodo/main-view.fxml")
+            );
+            Parent root = loader.load();
+
             MainController mainController = loader.getController();
             mainController.setUser(user);
-        });
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.getScene().setRoot(root);
+            stage.setTitle("Simple To-Do App");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            messageLabel.setText("Could not open main page.");
+        }
     }
 
     @FXML
     protected void onBackToLoginClick(ActionEvent event) {
-        navigateTo(event, "/com/example/simpletodo/login-view.fxml", "Login", null);
-    }
-
-    private void navigateTo(ActionEvent event, String fxmlPath, String title, SceneCallback callback) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/example/simpletodo/login-view.fxml")
+            );
             Parent root = loader.load();
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.getScene().setRoot(root);
-            stage.setTitle(title);
-
-            if (callback != null) {
-                callback.call(loader);
-            }
+            stage.setTitle("Login");
 
         } catch (IOException e) {
             e.printStackTrace();
-            showMessage("Could not open page. Please try again.", true);
+            messageLabel.setText("Could not open login page.");
         }
-    }
-
-    @FunctionalInterface
-    private interface SceneCallback {
-        void call(FXMLLoader loader);
-    }
-
-
-    private void showMessage(String message, boolean isError) {
-        messageLabel.setText(message);
-        messageLabel.setStyle(
-                "-fx-font-family: 'Verdana'; -fx-font-size: 11px; -fx-text-fill: "
-                        + (isError ? "#E94560" : "#2ECC71") + ";"
-        );
     }
 }

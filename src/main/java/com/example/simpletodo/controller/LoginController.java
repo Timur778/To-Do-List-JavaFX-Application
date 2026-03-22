@@ -2,15 +2,15 @@ package com.example.simpletodo.controller;
 
 import com.example.simpletodo.model.SqliteUserDAO;
 import com.example.simpletodo.model.User;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import javafx.scene.Node;
-import javafx.event.ActionEvent;
-import javafx.scene.Parent;
 
 import java.io.IOException;
 
@@ -25,66 +25,53 @@ public class LoginController {
     @FXML
     private Label errorLabel;
 
-    private final SqliteUserDAO userDAO = new SqliteUserDAO();
-
     @FXML
     protected void onLoginClick(ActionEvent event) {
-        String email    = emailField.getText().trim();
+        String email = emailField.getText().trim();
         String password = passwordField.getText().trim();
 
         if (email.isEmpty() || password.isEmpty()) {
-            showError("Please enter email and password");
+            errorLabel.setText("Please enter email and password");
             return;
         }
 
-        if (!email.contains("@") || !email.contains(".")) {
-            showError("Please enter a valid email address");
-            return;
-        }
-
+        SqliteUserDAO userDAO = new SqliteUserDAO();
         User user = userDAO.validateLogin(email, password);
 
         if (user == null) {
-            showError("Invalid email or password");
-            passwordField.clear();
+            errorLabel.setText("Invalid email or password");
         } else {
-            navigateTo(event, "/com/example/simpletodo/main-view.fxml", "Simple To-Do App", loader -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/simpletodo/main-view.fxml"));
+                Parent root = loader.load();
+
                 MainController mainController = loader.getController();
                 mainController.setUser(user);
-            });
+
+                Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                stage.getScene().setRoot(root);
+                stage.setTitle("Simple To-Do App");
+
+            } catch (IOException e) {
+                e.printStackTrace();
+                errorLabel.setText("Could not open main page");
+            }
         }
     }
 
     @FXML
     protected void onSignUpClick(ActionEvent event) {
-        navigateTo(event, "/com/example/simpletodo/signup-view.fxml", "Sign Up", null);
-    }
-
-    private void navigateTo(ActionEvent event, String fxmlPath, String title, SceneCallback callback) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/simpletodo/signup-view.fxml"));
             Parent root = loader.load();
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.getScene().setRoot(root);
-            stage.setTitle(title);
-
-            if (callback != null) {
-                callback.call(loader);
-            }
+            stage.setTitle("Sign Up");
 
         } catch (IOException e) {
             e.printStackTrace();
-            showError("Could not open page. Please try again.");
+            errorLabel.setText("Could not open sign up page");
         }
-    }
-
-    @FunctionalInterface
-    private interface SceneCallback {
-        void call(FXMLLoader loader);
-    }
-
-    private void showError(String message) {
-        errorLabel.setText(message);
     }
 }

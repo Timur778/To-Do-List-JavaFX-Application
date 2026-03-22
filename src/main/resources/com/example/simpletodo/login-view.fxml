@@ -1,123 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 
-<StackPane xmlns:fx="http://javafx.com/fxml/1"
-           xmlns="http://javafx.com/javafx/17.0.12"
-           fx:controller="com.example.simpletodo.controller.LoginController"
-           style="-fx-background-color: #F7F5F2;">
+<VBox spacing="20.0"
+      xmlns:fx="http://javafx.com/fxml/1"
+      xmlns="http://javafx.com/javafx/17.0.12"
+      fx:controller="com.example.simpletodo.controller.LoginController">
+    <padding>
+        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+    </padding>
 
-    <VBox alignment="CENTER_LEFT" spacing="0"
-          maxWidth="400.0"
-          style="-fx-background-color: #FFFFFF;
-                 -fx-background-radius: 16;
-                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 24, 0, 0, 6);">
-        <padding><Insets top="52" left="48" right="48" bottom="52"/></padding>
+    <Label text="Login"
+           style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
 
-        <HBox alignment="CENTER_LEFT" spacing="10">
-            <VBox.margin><Insets bottom="8"/></VBox.margin>
-            <Rectangle width="10" height="10" arcWidth="10" arcHeight="10"
-                       fill="#E94560"/>
-            <Label text="SimpleToDo"
-                   style="-fx-font-family: 'Georgia'; -fx-font-size: 14px;
-                          -fx-font-weight: bold; -fx-text-fill: #1A1A2E;"/>
-        </HBox>
+    <Label text="Email"/>
+    <TextField fx:id="emailField" promptText="Enter email"/>
 
-        <Label text="Welcome back"
-               style="-fx-font-family: 'Georgia'; -fx-font-size: 26px;
-                      -fx-font-weight: bold; -fx-text-fill: #1A1A2E;">
-            <VBox.margin><Insets top="24" bottom="6"/></VBox.margin>
-        </Label>
+    <Label text="Password"/>
+    <PasswordField fx:id="passwordField" promptText="Enter password"/>
 
-        <Label text="Sign in to continue to your tasks"
-               style="-fx-font-family: 'Verdana'; -fx-font-size: 11px;
-                      -fx-text-fill: #8A8A9A;">
-            <VBox.margin><Insets bottom="36"/></VBox.margin>
-        </Label>
+    <Label fx:id="errorLabel" textFill="red"/>
 
-        <Rectangle height="1" fill="#F0EDEA">
-            <VBox.margin><Insets bottom="32"/></VBox.margin>
-        </Rectangle>
+    <Button text="Login" onAction="#onLoginClick"/>
 
-        <Label text="EMAIL ADDRESS"
-               style="-fx-font-family: 'Verdana'; -fx-font-size: 9px;
-                      -fx-font-weight: bold; -fx-text-fill: #8A8A9A;">
-            <VBox.margin><Insets bottom="7"/></VBox.margin>
-        </Label>
+    <HBox spacing="5" alignment="CENTER_LEFT">
+        <Label text="Don't have an account?"/>
+        <Hyperlink text="Sign Up" onAction="#onSignUpClick"/>
+    </HBox>
 
-        <TextField fx:id="emailField"
-                   promptText="you@example.com"
-                   maxWidth="Infinity"
-                   style="-fx-font-family: 'Verdana'; -fx-font-size: 13px;
-                          -fx-background-color: #F7F5F2;
-                          -fx-border-color: transparent;
-                          -fx-border-radius: 8; -fx-background-radius: 8;
-                          -fx-padding: 12 16 12 16;
-                          -fx-text-fill: #1A1A2E;
-                          -fx-prompt-text-fill: #BBBBCC;">
-            <VBox.margin><Insets bottom="20"/></VBox.margin>
-        </TextField>
-
-        <Label text="PASSWORD"
-               style="-fx-font-family: 'Verdana'; -fx-font-size: 9px;
-                      -fx-font-weight: bold; -fx-text-fill: #8A8A9A;">
-            <VBox.margin><Insets bottom="7"/></VBox.margin>
-        </Label>
-
-        <PasswordField fx:id="passwordField"
-                       promptText="Enter your password"
-                       maxWidth="Infinity"
-                       style="-fx-font-family: 'Verdana'; -fx-font-size: 13px;
-                              -fx-background-color: #F7F5F2;
-                              -fx-border-color: transparent;
-                              -fx-border-radius: 8; -fx-background-radius: 8;
-                              -fx-padding: 12 16 12 16;
-                              -fx-text-fill: #1A1A2E;
-                              -fx-prompt-text-fill: #BBBBCC;">
-            <VBox.margin><Insets bottom="10"/></VBox.margin>
-        </PasswordField>
-
-        <Label fx:id="errorLabel"
-               style="-fx-font-family: 'Verdana'; -fx-font-size: 11px;
-                      -fx-text-fill: #E94560;">
-            <VBox.margin><Insets bottom="20"/></VBox.margin>
-        </Label>
-
-        <Button onAction="#onLoginClick"
-                text="Sign In"
-                maxWidth="Infinity"
-                style="-fx-font-family: 'Verdana'; -fx-font-size: 13px;
-                       -fx-font-weight: bold;
-                       -fx-background-color: #1A1A2E;
-                       -fx-text-fill: #FFFFFF;
-                       -fx-background-radius: 8;
-                       -fx-padding: 14 0 14 0;
-                       -fx-cursor: hand;">
-            <VBox.margin><Insets bottom="28"/></VBox.margin>
-        </Button>
-
-        <HBox alignment="CENTER" spacing="12">
-            <VBox.margin><Insets bottom="24"/></VBox.margin>
-            <Region prefHeight="1" style="-fx-background-color: #E0DDD8;" HBox.hgrow="ALWAYS"/>
-            <Label text="or"
-                   style="-fx-font-family: 'Verdana'; -fx-font-size: 11px;
-                          -fx-text-fill: #BBBBCC;"/>
-            <Region prefHeight="1" style="-fx-background-color: #E0DDD8;" HBox.hgrow="ALWAYS"/>
-        </HBox>
-
-        <HBox alignment="CENTER" spacing="4">
-            <Label text="Don't have an account?"
-                   style="-fx-font-family: 'Verdana'; -fx-font-size: 12px;
-                          -fx-text-fill: #8A8A9A;"/>
-            <Hyperlink onAction="#onSignUpClick"
-                       text="Sign Up"
-                       style="-fx-font-family: 'Verdana'; -fx-font-size: 12px;
-                              -fx-text-fill: #E94560; -fx-font-weight: bold;
-                              -fx-border-color: transparent;
-                              -fx-underline: false; -fx-cursor: hand;"/>
-        </HBox>
-    </VBox>
-</StackPane>
+</VBox>
